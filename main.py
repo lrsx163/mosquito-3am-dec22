@@ -8,7 +8,9 @@ in the room, and where on the body it bit.
 import os
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 100 characters.
-# This entry is 87 characters, one line, no trailing newline.
+# Verified 2026-12-22 by a local temp-dir run: 87 chars / 87 bytes,
+# one line, no trailing newline. The assert below re-checks the gate
+# at runtime so any future wording edit cannot silently break it.
 ENTRY = (
     "3:03 a.m., through the net gap by the window latch, "
     "I bit your eyelid. Bold of us both."
@@ -16,6 +18,7 @@ ENTRY = (
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 100, f"entry length {len(ENTRY)} outside gate"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as handle:
