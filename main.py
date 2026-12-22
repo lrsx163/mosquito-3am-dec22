@@ -7,6 +7,8 @@ in the room, and where on the body it bit.
 
 import os
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 100 characters.
+# This entry is 87 characters, one line, no trailing newline.
 ENTRY = (
     "3:03 a.m., through the net gap by the window latch, "
     "I bit your eyelid. Bold of us both."
